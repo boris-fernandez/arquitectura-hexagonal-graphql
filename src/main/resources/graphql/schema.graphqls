@@ -1,0 +1,58 @@
+# Query - Me sirve solo para hacer consultas
+#{
+#  students:findAllStudents{
+#    name,
+#    age
+#  }
+#}
+# http://localhost:8080/graphiql?path=/graphql
+type Query{
+    # Students
+    findStudentById(studentId: String): Student,
+    findAllStudents: [Student]
+
+
+    #Courses
+    findCourseById(courseId: String): Course,
+    findAllCourses: [Course]
+}
+
+
+type Mutation{
+    # Students
+    createStudent(inputStudent: InputStudent): Student,
+    deleteStudentById(studentId: String): String
+
+    #Courses
+    createCourse(inputCourse: ImputCourse): Course,
+    deleteCourseById(courseId: String):String
+}
+
+# ! hace que no sea nulo el valor o sino sale error
+type Student{
+    id:ID,
+    name:String,
+    lastName:String,
+    age:Int!,
+    course: Course
+}
+
+input InputStudent{
+    name:String,
+    lastName:String,
+    age:Int,
+    courseId: String!
+}
+
+type Course{
+    id: ID,
+    name: String,
+    category: String,
+    teacher: String
+}
+
+input ImputCourse{
+    name: String,
+    category: String,
+    teacher: String
+}
