@@ -26,6 +26,8 @@ public class StudentEntity {
 
     private Integer age;
 
+    private String phone;
+
     @ManyToOne(fetch = FetchType.LAZY, targetEntity = CourseEntity.class)
     private CourseEntity course;
 
